@@ -156,7 +156,7 @@
 
     var label = document.createElement('span');
     label.className = 'spt-board-total__label';
-    label.textContent = 'Tablero';
+    SPT.i18n.bindText(label, 'boardTotal');
     panel.appendChild(label);
 
     if (hasEst || hasUnestimated) {

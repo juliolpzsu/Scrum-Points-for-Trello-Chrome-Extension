@@ -19,18 +19,18 @@ sería suplantación del nombre original).
 ## Descripción corta (máx. 132 caracteres)
 
 ```
-Insignias de puntos de historia y tiempo consumido en tarjetas de Trello. Sin permisos ni recogida de datos.
+Insignias de puntos estimados y consumidos en tarjetas de Trello, con totales por lista y tablero.
 ```
 
-(108 caracteres)
+(98 caracteres)
 
 ---
 
 ## Descripción detallada
 
 ```
-Scrum Points for Trello añade insignias de puntos de historia y tiempo
-consumido directamente sobre las tarjetas de Trello, con totales
+Scrum Points for Trello añade insignias de puntos estimados y
+consumidos directamente sobre las tarjetas de Trello, con totales
 automáticos por lista y por tablero. Pensada para equipos que hacen
 scrum o cualquier estimación por puntos y quieren verlo de un vistazo,
 sin salir de Trello.
@@ -39,7 +39,7 @@ CÓMO SE USA
 Escribe en el título de la tarjeta:
 • (3) → 3 puntos de historia estimados
 • (?) → sin estimar todavía
-• [2] → 2 (horas, puntos...) de tiempo consumido
+• [2] → 2 puntos consumidos (sin unidad)
 • Decimales: (0.5), (.5)
 
 La extensión detecta el marcador, pinta la insignia correspondiente y
@@ -49,13 +49,15 @@ lo sigue viendo con normalidad).
 
 También puedes abrir el detalle de cualquier tarjeta y usar el selector
 integrado para asignar puntos con un clic, en vez de escribir el
-marcador a mano.
+marcador a mano. Pulsa Enter para guardar.
+
+IDIOMA
+Elige Automático, English o Español en el popup de la extensión.
 
 PRIVACIDAD
-Cero recogida de datos. La extensión no pide ningún permiso de Chrome,
-no tiene servidor propio y no envía nada fuera de tu navegador. Toda la
-lógica se ejecuta localmente sobre la página de Trello que ya tienes
-abierta. Política de privacidad completa: [URL DE GITHUB PAGES]
+No se recogen datos de las tarjetas. El permiso storage solo guarda tu
+preferencia de idioma con la sincronización de Chrome. No hay servidor
+propio y los datos de las tarjetas no se envían fuera del navegador. Política de privacidad completa: [URL DE GITHUB PAGES]
 
 ORIGEN
 Esta es una reimplementación independiente y no oficial, escrita desde
@@ -78,18 +80,18 @@ Productividad
 ## Idioma
 
 ```
-Español (y funciona igual en cualquier idioma de la interfaz de Trello,
-ya que no depende de texto visible, solo de atributos data-testid)
+Español e inglés (funciona igual en cualquier idioma de la interfaz de
+Trello, ya que no depende de texto visible, solo de atributos data-testid)
 ```
 
 ---
 
 ## Justificación de propósito único (single purpose)
 
-Campo que pide el dashboard aunque no haya permisos declarados:
+Campo que pide el dashboard:
 
 ```
-Mostrar insignias de puntos de historia y tiempo consumido sobre las
+Mostrar insignias de puntos estimados y consumidos sobre las
 tarjetas de Trello, a partir de un marcador de texto en el título de la
 propia tarjeta, y ofrecer un selector para asignarlo. No hace nada más.
 ```
@@ -99,8 +101,7 @@ propia tarjeta, y ofrecer un selector para asignarlo. No hace nada más.
 ## Justificación del permiso de host
 
 El dashboard trata el `matches: ["https://trello.com/*"]` de los
-content scripts como un permiso de host, aunque `manifest.json` no
-tenga un bloque `permissions` separado. Justificación:
+content scripts como un permiso de host. Justificación:
 
 ```
 La extensión necesita ejecutarse sobre https://trello.com/* para leer
@@ -108,6 +109,16 @@ el título de las tarjetas visibles en el tablero que el usuario tiene
 abierto, mostrar insignias de puntos e insertar el selector en el
 detalle de la tarjeta. No se solicita acceso a ningún otro dominio ni
 se envían datos fuera del navegador.
+```
+
+---
+
+## Justificación del permiso `storage`
+
+```
+Guardar exclusivamente la preferencia personal de idioma (automático,
+inglés o español) con chrome.storage.sync. No se guardan títulos ni
+valores de las tarjetas.
 ```
 
 ---
@@ -127,8 +138,9 @@ tiempo de ejecución.
 
 ## Pestaña de privacidad del dashboard
 
-Al no declarar ningún permiso, la mayoría de las casillas de recogida
-de datos deben quedar en "No". Enlaza la URL pública de `docs/index.html`
+Revisa las declaraciones de privacidad a la luz de la preferencia de
+idioma que Chrome puede sincronizar. No se recogen datos de tarjetas.
+Enlaza la URL pública de `docs/index.html`
 (publicada vía GitHub Pages) como política de privacidad.
 
 ---
