@@ -89,7 +89,7 @@
       hint.className = 'spt-save-hint';
       container.appendChild(hint);
     }
-    hint.textContent = 'Pulsa Enter para guardar';
+    SPT.i18n.bindText(hint, 'saveHint');
     hint.classList.remove('spt-save-hint--error');
     hint.classList.add('spt-save-hint--visible');
 
@@ -121,7 +121,7 @@
           panel.appendChild(h);
           return h;
         })();
-        hint.textContent = 'Haz clic en el título de la tarjeta y vuelve a intentarlo.';
+        SPT.i18n.bindText(hint, 'editTitleError');
         hint.classList.add('spt-save-hint--visible', 'spt-save-hint--error');
         return;
       }
@@ -148,7 +148,7 @@
 
     var labelEl = document.createElement('span');
     labelEl.className = 'spt-picker-row__label';
-    labelEl.textContent = label;
+    SPT.i18n.bindText(labelEl, label);
     row.appendChild(labelEl);
 
     SEQUENCE.forEach(function (value) {
@@ -156,6 +156,7 @@
       btn.type = 'button';
       btn.className = 'spt-picker-btn';
       btn.textContent = formatValue(value);
+      SPT.i18n.bindTitle(btn, label, btn.textContent);
       btn.addEventListener('click', function () {
         var raw = kind === 'estimated' ? '(' + value + ')' : '[' + value + ']';
         applyMarker(dialog, panel, kind, raw);
@@ -168,6 +169,7 @@
       unestBtn.type = 'button';
       unestBtn.className = 'spt-picker-btn spt-picker-btn--unestimated';
       unestBtn.textContent = '?';
+      SPT.i18n.bindTitle(unestBtn, 'unestimated');
       unestBtn.addEventListener('click', function () {
         applyMarker(dialog, panel, kind, '(?)');
       });
@@ -177,7 +179,8 @@
     var clearBtn = document.createElement('button');
     clearBtn.type = 'button';
     clearBtn.className = 'spt-picker-btn spt-picker-btn--clear';
-    clearBtn.textContent = 'Quitar';
+    SPT.i18n.bindText(clearBtn, 'clear');
+    SPT.i18n.bindTitle(clearBtn, kind === 'estimated' ? 'clearEstimated' : 'clearSpent');
     clearBtn.addEventListener('click', function () {
       applyMarker(dialog, panel, kind, null);
     });
@@ -228,8 +231,8 @@
       panel.setAttribute('data-spt', '1');
       panel.className = 'spt-picker-panel';
 
-      panel.appendChild(buildRow(dialog, panel, 'estimated', 'Estimado'));
-      panel.appendChild(buildRow(dialog, panel, 'consumed', 'Consumido'));
+      panel.appendChild(buildRow(dialog, panel, 'estimated', 'estimatedPoints'));
+      panel.appendChild(buildRow(dialog, panel, 'consumed', 'spentPoints'));
 
       header.insertAdjacentElement('afterend', panel);
     }

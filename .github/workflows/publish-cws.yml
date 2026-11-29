@@ -15,17 +15,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Comprobar si cambia la versión
+        id: version
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -o pipefail
+          previous=$(git show "$BEFORE:manifest.json" | jq -er '.version')
+          current=$(jq -er '.version' manifest.json)
+          if [ "$previous" != "$current" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Empaquetar la extensión
+        if: github.event_name == 'workflow_dispatch' || steps.version.outputs.changed == 'true'
         run: |
           zip -r extension.zip \
             manifest.json \
             LICENSE \
             icons/ \
+            _locales/ \
             src/ \
             styles.css
 
       - name: Subir y publicar en la Chrome Web Store
+        if: github.event_name == 'workflow_dispatch' || steps.version.outputs.changed == 'true'
         env:
           EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
           CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
