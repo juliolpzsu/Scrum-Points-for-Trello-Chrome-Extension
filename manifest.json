@@ -1,8 +1,20 @@
 {
   "manifest_version": 3,
-  "name": "Scrum Points for Trello",
+  "name": "__MSG_extensionName__",
   "version": "1.0.2",
-  "description": "Insignias de puntos de historia y tiempo consumido en tarjetas de Trello. Sin permisos ni recogida de datos.",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "en",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "__MSG_extensionName__",
+    "default_popup": "src/popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["_locales/en/messages.json", "_locales/es/messages.json"],
+      "matches": ["https://trello.com/*"]
+    }
+  ],
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -12,6 +24,7 @@
     {
       "matches": ["https://trello.com/*"],
       "js": [
+        "src/i18n.js",
         "src/parser.js",
         "src/dom-utils.js",
         "src/badges.js",

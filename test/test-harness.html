@@ -95,6 +95,30 @@
   </div>
 </main>
 
+<script>
+// Simula únicamente la preferencia personal; el resto es el código real.
+(function () {
+  var values = {};
+  var listeners = [];
+  window.chrome = window.chrome || {};
+  window.chrome.storage = {
+    sync: {
+      get: function () { return Promise.resolve(Object.assign({}, values)); },
+      set: function (update) {
+        var changes = {};
+        Object.keys(update).forEach(function (key) {
+          changes[key] = { oldValue: values[key], newValue: update[key] };
+          values[key] = update[key];
+        });
+        listeners.forEach(function (listener) { listener(changes, 'sync'); });
+        return Promise.resolve();
+      }
+    },
+    onChanged: { addListener: function (listener) { listeners.push(listener); } }
+  };
+})();
+</script>
+<script src="../src/i18n.js"></script>
 <script src="../src/parser.js"></script>
 <script src="../src/dom-utils.js"></script>
 <script src="../src/badges.js"></script>
@@ -155,7 +179,8 @@ function runChecks() {
   // 2. Marcador oculto en el título pero el texto sigue existiendo
   var loginName = loginCard.querySelector('[data-testid="card-name"]');
   var hiddenSpan = loginName.querySelector('.spt-hidden-marker');
-  log(results, !!hiddenSpan && hiddenSpan.textContent === '(3)' && getComputedStyle(hiddenSpan).display === 'none',
+  log(results, !!hiddenSpan && hiddenSpan.textContent === '(3)' && getComputedStyle(hiddenSpan).position === 'absolute' &&
+    getComputedStyle(hiddenSpan).width === '1px' && getComputedStyle(hiddenSpan).overflow === 'hidden',
     'Marcador "(3)" oculto visualmente pero presente en el título real');
   log(results, loginName.textContent === 'Arreglar login (3)',
     'textContent del título no ha perdido el dato: ' + JSON.stringify(loginName.textContent));
@@ -206,9 +231,55 @@ function runChecks() {
     'Fila "Estimado" tiene 9 valores + "?" + "Quitar" (encontrado: ' + estButtons.length + ')');
 }
 
-// Dejamos un margen para que el MutationObserver + rAF de observer.js
-// terminen su primera pasada antes de comprobar el resultado.
-setTimeout(runChecks, 600);
+function runLocaleChecks() {
+  var results = document.getElementById('results');
+  var i18n = SPT.i18n;
+  var initialPreference = i18n.getPreference();
+  var picker = document.getElementById('spt-picker-panel');
+  var textarea = document.querySelector('[data-testid="card-back-title-input"]');
+  var originalValue = textarea.value;
+
+  function snapshot() {
+    var nodes = document.querySelectorAll('[data-testid="card-name"], .spt-badge, .spt-chip');
+    return JSON.stringify(Array.prototype.map.call(nodes, function (node) { return node.textContent; }));
+  }
+  var original = snapshot();
+  var board = document.getElementById('spt-board-total');
+  var rows = picker.querySelectorAll('.spt-picker-row__label');
+  var clear = picker.querySelector('.spt-picker-btn--clear');
+  var badge = document.querySelector('.spt-badge--estimated');
+  var chips = board.querySelectorAll('.spt-chip');
+
+  log(results, chips[0].textContent === '8+?' && chips[1].textContent === '3.5',
+    'Total del tablero = 8+? / 3.5');
+  return i18n.setPreference('en').then(function () {
+    log(results, rows[0].textContent === 'Estimated Points' && rows[1].textContent === 'Spent Points' &&
+      clear.textContent === 'Clear' && board.querySelector('.spt-board-total__label').textContent === 'Board totals',
+      'English picker and board labels');
+    log(results, badge.title === 'Estimated Points: 3' && chips[0].title === 'Total Estimated: 8+?' &&
+      chips[1].title === 'Total Spent: 3.5', 'English badge and total tooltips');
+    return i18n.setPreference('es');
+  }).then(function () {
+    log(results, rows[0].textContent === 'Puntos estimados' && rows[1].textContent === 'Puntos consumidos' &&
+      clear.textContent === 'Quitar' && board.querySelector('.spt-board-total__label').textContent === 'Total del tablero',
+      'Etiquetas del picker y tablero en español');
+    log(results, badge.title === 'Puntos estimados: 3' && chips[0].title === 'Total estimado: 8+?' &&
+      chips[1].title === 'Total consumido: 3.5', 'Insignias y totales en español');
+    log(results, snapshot() === original && textarea.value === originalValue &&
+      document.getElementById('spt-picker-panel') === picker, 'Cambiar idioma conserva títulos, valores, totales y picker');
+    return i18n.setPreference(initialPreference);
+  });
+}
+
+// Esperamos los catálogos y la primera pasada del MutationObserver + rAF.
+SPT.i18n.init().then(function () {
+  setTimeout(function () {
+    runChecks();
+    runLocaleChecks().catch(function (error) {
+      log(document.getElementById('results'), false, String(error));
+    });
+  }, 600);
+});
 
 document.getElementById('addCardBtn').addEventListener('click', function () {
   var list2Cards = document.querySelectorAll('[data-testid="list"]')[1].querySelector('[data-testid="list-cards"]');
