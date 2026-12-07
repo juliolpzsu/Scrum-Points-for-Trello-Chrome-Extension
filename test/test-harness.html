@@ -155,8 +155,14 @@ function runChecks() {
   // 2. Marcador oculto en el título pero el texto sigue existiendo
   var loginName = loginCard.querySelector('[data-testid="card-name"]');
   var hiddenSpan = loginName.querySelector('.spt-hidden-marker');
-  log(results, !!hiddenSpan && hiddenSpan.textContent === '(3)' && getComputedStyle(hiddenSpan).display === 'none',
-    'Marcador "(3)" oculto visualmente pero presente en el título real');
+  var hiddenStyle = hiddenSpan ? getComputedStyle(hiddenSpan) : null;
+  // No comprobamos display:none: el diseño (ver DECISIONS.md / styles.css)
+  // usa a propósito el patrón de recorte 1x1px (position:absolute + clip)
+  // en vez de display:none, para que el dato siga anunciándose a lectores
+  // de pantalla aunque se oculte de la pantalla.
+  log(results, !!hiddenSpan && hiddenSpan.textContent === '(3)' &&
+    hiddenStyle.display !== 'none' && hiddenStyle.position === 'absolute',
+    'Marcador "(3)" oculto visualmente (clip, no display:none) pero accesible y presente en el título real');
   log(results, loginName.textContent === 'Arreglar login (3)',
     'textContent del título no ha perdido el dato: ' + JSON.stringify(loginName.textContent));
 
