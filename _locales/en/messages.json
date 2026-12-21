@@ -1,0 +1,21 @@
+{
+  "extensionName": { "message": "Scrum Points for Trello" },
+  "extensionDescription": { "message": "Estimated and spent point badges on Trello cards, with list and board totals." },
+  "language": { "message": "Language" },
+  "languageAuto": { "message": "Auto (Browser language)" },
+  "languageEnglish": { "message": "English" },
+  "languageSpanish": { "message": "Español" },
+  "languageHelp": { "message": "Applies to this extension on all your Trello boards." },
+  "languageSaveError": { "message": "Could not save your language preference. Please try again." },
+  "estimatedPoints": { "message": "Estimated Points" },
+  "spentPoints": { "message": "Spent Points" },
+  "totalEstimated": { "message": "Total Estimated" },
+  "totalSpent": { "message": "Total Spent" },
+  "unestimated": { "message": "Not estimated" },
+  "boardTotal": { "message": "Board totals" },
+  "clear": { "message": "Clear" },
+  "clearEstimated": { "message": "Clear estimated points" },
+  "clearSpent": { "message": "Clear spent points" },
+  "saveHint": { "message": "Press Enter to save" },
+  "editTitleError": { "message": "Click the card title and try again." }
+}

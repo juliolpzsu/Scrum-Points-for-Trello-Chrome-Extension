@@ -103,6 +103,10 @@
   pointer-events: none;
 }
 
+.spt-board-total .spt-chip {
+  pointer-events: auto; /* Permite mostrar los títulos de los totales. */
+}
+
 .spt-board-total__label {
   color: #ffffff;
   font-size: 11px;

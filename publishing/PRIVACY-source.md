@@ -4,15 +4,16 @@
 
 ## Resumen
 
-Scrum Points for Trello **no recoge, almacena, transmite ni comparte
-ningún dato**, personal o de otro tipo. No tiene servidor propio. No usa
+Scrum Points for Trello **no recoge ni transmite datos de las tarjetas**.
+Solo almacena la preferencia de idioma. No tiene servidor propio. No usa
 analítica, ni rastreo, ni publicidad.
 
 ## Categorías de datos recogidas
 
-Ninguna. La extensión no declara ningún permiso de Chrome (`permissions`
-no aparece en su `manifest.json`) y no realiza peticiones de red desde
-su propio código.
+La única preferencia almacenada es el idioma de la extensión. El permiso
+`storage` permite guardarla con `chrome.storage.sync`. No se realizan
+peticiones a servidores externos: los catálogos de idioma se cargan
+desde la propia extensión.
 
 ## Cómo funciona
 
@@ -24,11 +25,13 @@ Esa información nunca sale del navegador ni se guarda en ningún sitio
 
 ## Con quién se comparte
 
-Con nadie. No hay terceros implicados.
+La extensión no comparte datos de tarjetas. Chrome puede sincronizar la
+preferencia de idioma entre dispositivos del mismo perfil, si está habilitada la sincronización.
 
 ## Almacenamiento
 
-No aplica: no se almacena ningún dato, ni localmente ni en remoto.
+Solo se guarda la preferencia de idioma (automático, inglés o español)
+en `chrome.storage.sync`. No se guarda información de los tableros.
 
 ## Cambios en esta política
 

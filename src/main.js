@@ -26,5 +26,5 @@
     }, 400);
   }
 
-  boot(15);
+  SPT.i18n.init().then(function () { boot(15); });
 })(window);

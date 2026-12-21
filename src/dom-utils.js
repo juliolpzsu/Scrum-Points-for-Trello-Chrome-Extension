@@ -18,6 +18,9 @@
     span.setAttribute('data-spt', '1');
     span.className = 'spt-badge spt-badge--' + kind;
     span.textContent = text;
+    var key = kind === 'unestimated' ? 'unestimated' :
+      (kind === 'estimated' ? 'estimatedPoints' : 'spentPoints');
+    SPT.i18n.bindTitle(span, key, kind === 'unestimated' ? undefined : text);
     return span;
   }
 
@@ -26,6 +29,7 @@
     span.setAttribute('data-spt', '1');
     span.className = 'spt-chip spt-chip--' + kind;
     span.textContent = text;
+    SPT.i18n.bindTitle(span, kind === 'estimated' ? 'totalEstimated' : 'totalSpent', text);
     return span;
   }
 

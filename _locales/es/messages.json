@@ -1,0 +1,21 @@
+{
+  "extensionName": { "message": "Scrum Points for Trello" },
+  "extensionDescription": { "message": "Insignias de puntos estimados y consumidos en tarjetas de Trello, con totales por lista y tablero." },
+  "language": { "message": "Idioma" },
+  "languageAuto": { "message": "Automático (idioma del navegador)" },
+  "languageEnglish": { "message": "English" },
+  "languageSpanish": { "message": "Español" },
+  "languageHelp": { "message": "Se aplica a esta extensión en todos tus tableros de Trello." },
+  "languageSaveError": { "message": "No se pudo guardar el idioma. Vuelve a intentarlo." },
+  "estimatedPoints": { "message": "Puntos estimados" },
+  "spentPoints": { "message": "Puntos consumidos" },
+  "totalEstimated": { "message": "Total estimado" },
+  "totalSpent": { "message": "Total consumido" },
+  "unestimated": { "message": "Sin estimar" },
+  "boardTotal": { "message": "Total del tablero" },
+  "clear": { "message": "Quitar" },
+  "clearEstimated": { "message": "Quitar puntos estimados" },
+  "clearSpent": { "message": "Quitar puntos consumidos" },
+  "saveHint": { "message": "Pulsa Enter para guardar" },
+  "editTitleError": { "message": "Haz clic en el título de la tarjeta y vuelve a intentarlo." }
+}

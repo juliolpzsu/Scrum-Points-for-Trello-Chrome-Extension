@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-spt-i18n="extensionName"></title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1 data-spt-i18n="extensionName"></h1>
+  <label for="language" data-spt-i18n="language"></label>
+  <select id="language" disabled aria-describedby="language-help">
+    <option value="auto" data-spt-i18n="languageAuto"></option>
+    <option value="en" data-spt-i18n="languageEnglish"></option>
+    <option value="es" data-spt-i18n="languageSpanish"></option>
+  </select>
+  <p id="language-help" data-spt-i18n="languageHelp"></p>
+  <p id="language-error" role="alert" data-spt-i18n="languageSaveError" hidden></p>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
